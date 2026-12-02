@@ -1,35 +1,39 @@
+import { NavLink } from "react-router";
+
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+  isActive
+    ? "active font-semibold text-primary"
+    : "text-base-content/80 hover:text-primary";
+
 export default function Navbar() {
   return (
     <div className="navbar sticky top-0 z-20 border-b border-base-300 bg-base-100/95 px-4 backdrop-blur">
       <div className="navbar-start">
-        <a
-          href="#"
+        <NavLink
+          to="/"
+          end
           className="btn btn-ghost px-2 text-xl font-bold tracking-tight text-primary"
         >
           CineBook
-        </a>
+        </NavLink>
       </div>
 
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal gap-1 px-1 font-medium">
           <li>
-            <a
-              href="#"
-              className="active font-semibold text-primary"
-              aria-current="page"
-            >
+            <NavLink to="/" end className={navLinkClass}>
               Home
-            </a>
+            </NavLink>
           </li>
           <li>
-            <a href="#" className="text-base-content/80 hover:text-primary">
+            <NavLink to="/movies" className={navLinkClass}>
               Movies
-            </a>
+            </NavLink>
           </li>
           <li>
-            <a href="#" className="text-base-content/80 hover:text-primary">
+            <NavLink to="/my-bookings" className={navLinkClass}>
               My Bookings
-            </a>
+            </NavLink>
           </li>
         </ul>
       </div>
@@ -74,9 +78,14 @@ export default function Navbar() {
           </svg>
         </button>
 
-        <a href="#" className="btn btn-primary btn-sm">
+        <NavLink
+          to="/sign-in"
+          className={({ isActive }) =>
+            `btn btn-sm ${isActive ? "btn-primary" : "btn-outline btn-primary"}`
+          }
+        >
           Sign In
-        </a>
+        </NavLink>
       </div>
     </div>
   );
