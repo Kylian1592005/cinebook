@@ -1,4 +1,6 @@
 import { NavLink } from "react-router";
+import logo from "../assets/logo.png";
+import searchIcon from "../assets/search.png";
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   isActive
@@ -12,9 +14,14 @@ export default function Navbar() {
         <NavLink
           to="/"
           end
-          className="btn btn-ghost px-2 text-xl font-bold tracking-tight text-primary"
+          className="btn btn-ghost gap-2 px-2 text-xl font-bold tracking-tight text-primary"
         >
-          CineBook
+          <img
+            src={logo}
+            alt="CineBook logo"
+            className="h-7 w-7 shrink-0 object-contain"
+          />
+          <span>CineBook</span>
         </NavLink>
       </div>
 
@@ -40,18 +47,12 @@ export default function Navbar() {
 
       <div className="navbar-end gap-2">
         <label className="input input-bordered input-sm hidden w-56 items-center gap-2 md:flex">
-          <svg
-            className="h-4 w-4 opacity-50"
+          <img
+            src={searchIcon}
+            alt=""
             aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          >
-            <path d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
-          </svg>
+            className="h-4 w-4 shrink-0 object-contain"
+          />
           <input
             type="search"
             placeholder="Search movies..."
@@ -64,18 +65,12 @@ export default function Navbar() {
           aria-label="Search movies"
           className="btn btn-ghost btn-sm btn-circle md:hidden"
         >
-          <svg
-            className="h-5 w-5"
+          <img
+            src={searchIcon}
+            alt=""
             aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          >
-            <path d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
-          </svg>
+            className="h-5 w-5 shrink-0 object-contain"
+          />
         </button>
 
         <NavLink

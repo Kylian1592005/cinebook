@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import background from "../assets/background.png";
 
 export default function HeroSection() {
   return (
@@ -6,7 +7,7 @@ export default function HeroSection() {
       className="hero relative min-h-[60vh] overflow-hidden rounded-box border border-base-300 bg-cover bg-center shadow-lg sm:min-h-[70vh] lg:min-h-[75vh]"
       style={{
         backgroundImage:
-          "url(https://images.unsplash.com/photo-1604975701397-6365ccbd028a?w=1600&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D)",
+          `url(${background})`,
       }}
     >
       <div className="hero-overlay bg-gradient-to-t from-black/90 via-black/70 to-black/45"></div>
