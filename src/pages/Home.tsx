@@ -1,5 +1,12 @@
+import HeroSection from "../components/HeroSection";
+import MovieCard from "../components/MovieCard";
+
 export default function Home() {
   return (
-    <div>Home</div>
+    <div>
+      <HeroSection />
+
+      <MovieCard />
+    </div>
   )
 }
