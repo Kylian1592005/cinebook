@@ -4,7 +4,7 @@ export type GenreFilterValue = "All" | Genre;
 
 type GenreFilterProps = {
   selectedGenre: GenreFilterValue;
-  setSelectedGenre: (value: GenreFilterValue) => void;
+  onGenreChange: (value: GenreFilterValue) => void;
 };
 
 const GENRES: readonly GenreFilterValue[] = [
@@ -18,7 +18,7 @@ const GENRES: readonly GenreFilterValue[] = [
 
 export default function GenreFilter({
   selectedGenre,
-  setSelectedGenre,
+  onGenreChange,
 }: GenreFilterProps) {
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -28,7 +28,7 @@ export default function GenreFilter({
           <button
             key={genre}
             type="button"
-            onClick={() => setSelectedGenre(genre)}
+            onClick={() => onGenreChange(genre)}
             className={`btn btn-sm rounded-full transition-all ${
               isActive
                 ? "btn-primary"
