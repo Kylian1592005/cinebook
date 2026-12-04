@@ -1,6 +1,5 @@
 import { NavLink } from "react-router";
 import logo from "../assets/logo.png";
-import searchIcon from "../assets/search.png";
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   isActive
@@ -46,33 +45,6 @@ export default function Navbar() {
       </div>
 
       <div className="navbar-end gap-2">
-        <label className="input input-bordered input-sm hidden w-56 items-center gap-2 md:flex">
-          <img
-            src={searchIcon}
-            alt=""
-            aria-hidden="true"
-            className="h-4 w-4 shrink-0 object-contain"
-          />
-          <input
-            type="search"
-            placeholder="Search movies..."
-            className="grow"
-          />
-        </label>
-
-        <button
-          type="button"
-          aria-label="Search movies"
-          className="btn btn-ghost btn-sm btn-circle md:hidden"
-        >
-          <img
-            src={searchIcon}
-            alt=""
-            aria-hidden="true"
-            className="h-5 w-5 shrink-0 object-contain"
-          />
-        </button>
-
         <NavLink
           to="/sign-in"
           className={({ isActive }) =>

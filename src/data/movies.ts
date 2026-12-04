@@ -25,6 +25,30 @@ export const movies: Movie[] = [
     releaseDate: "2026-10-02",
     rating: 8.3,
   },
+  {
+    id: 101,
+    title: "Crimson Tide Rising",
+    poster:
+      "https://img.daisyui.com/images/stock/photo-1534447677768-be436bb09401.webp",
+    releaseDate: "2026-12-18",
+    rating: 8.4,
+  },
+  {
+    id: 102,
+    title: "Neon Requiem",
+    poster:
+      "https://img.daisyui.com/images/stock/photo-1518709268805-4e9042af9f23.webp",
+    releaseDate: "2026-12-26",
+    rating: 8.6,
+  },
+  {
+    id: 103,
+    title: "Glass Harbor",
+    poster:
+      "https://img.daisyui.com/images/stock/photo-1478720568477-152d9b164e26.webp",
+    releaseDate: "2027-01-08",
+    rating: 8.2,
+  },
 ];
 
 export const upcomingMovies: Movie[] = [
