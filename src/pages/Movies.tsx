@@ -2,14 +2,21 @@ import { useState } from "react";
 import searchIcon from "../assets/search.png";
 import { movies } from "../data/movies";
 import MovieCard from "../components/MovieCard";
+import GenreFilter, { type GenreFilterValue } from "../components/GenreFilter";
 
 export default function Movies() {
   const [searchMovie, setSearchMovie] = useState("");
+  const [selectedGenre, setSelectedGenre] = useState<GenreFilterValue>("All");
 
   const query = searchMovie.trim().toLowerCase();
-  const filteredMovies = movies.filter((movie) =>
-    movie.title.toLowerCase().includes(query),
-  );
+  const filteredMovies = movies.filter((movie) => {
+    const matchesSearch = movie.title.toLowerCase().includes(query);
+    const matchesGenre =
+      selectedGenre === "All" ||
+      movie.genre.toLowerCase() === selectedGenre.toLowerCase();
+
+    return matchesSearch && matchesGenre;
+  });
 
   return (
     <section className="space-y-6 py-4">
@@ -40,6 +47,11 @@ export default function Movies() {
         </label>
       </div>
 
+      <GenreFilter
+        selectedGenre={selectedGenre}
+        setSelectedGenre={setSelectedGenre}
+      />
+
       {filteredMovies.length > 0 ? (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredMovies.map((movie) => (
@@ -47,17 +59,26 @@ export default function Movies() {
           ))}
         </div>
       ) : (
-        <div className="rounded-box border border-base-300 bg-base-200/50 p-8 text-center">
-          <p className="font-medium">
-            No movies found for &ldquo;{searchMovie}&rdquo;
-          </p>
-          <button
-            type="button"
-            onClick={() => setSearchMovie("")}
-            className="btn btn-ghost btn-sm mt-3"
-          >
-            Clear search
-          </button>
+        <div className="card border border-dashed border-base-300 bg-base-200/40">
+          <div className="card-body items-center py-12 text-center">
+            <p className="text-base font-semibold text-base-content">
+              No movies found
+            </p>
+            <p className="text-sm text-base-content/65">
+              No titles match your current search or &ldquo;{selectedGenre}
+              &rdquo; filter.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchMovie("");
+                setSelectedGenre("All");
+              }}
+              className="btn btn-primary btn-sm mt-3"
+            >
+              Reset Filters
+            </button>
+          </div>
         </div>
       )}
     </section>
