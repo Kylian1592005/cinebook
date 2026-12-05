@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import Movies from "./pages/Movies";
 import MyBookings from "./pages/MyBookings";
 import SignIn from "./pages/SignIn";
+import MovieDetails from "./pages/MovieDetails";
 
 const router = createBrowserRouter([
   {
@@ -12,6 +13,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, Component: Home },
       { path: "movies", Component: Movies },
+      { path: "movies/:movieId", Component: MovieDetails },
       { path: "my-bookings", Component: MyBookings },
       { path: "sign-in", Component: SignIn },
     ],

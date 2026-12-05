@@ -7,4 +7,5 @@ export interface Movie {
   releaseDate: string;
   rating: number;
   genre: Genre;
+  description: string;
 }
