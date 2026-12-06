@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useLocation, useParams } from "react-router";
 import { movies } from "../data/movies";
 
 const ROWS = ["A", "B", "C", "D", "E"];
@@ -7,7 +7,15 @@ const COLS = [1, 2, 3, 4, 5, 6];
 
 export default function SeatSelection() {
   const { movieId, showtimeId } = useParams();
-  const [selectedSeats, setSelectedSeats] = useState<string[]>([]);
+  const location = useLocation();
+
+  const previousState = location.state as {
+    selectedSeats?: string[];
+  } | null;
+
+  const [selectedSeats, setSelectedSeats] = useState<string[]>(
+    previousState?.selectedSeats ?? [],
+  );
 
   const movie = movies.find((item) => String(item.id) === movieId);
   const showtime = movie?.showtimes.find(
