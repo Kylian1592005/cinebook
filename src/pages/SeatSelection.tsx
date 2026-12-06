@@ -140,14 +140,24 @@ export default function SeatSelection() {
           </p>
         </div>
 
-        <Link
-          to="/booking-summary"
-          className={`btn btn-primary btn-sm ${
-            selectedSeats.length === 0 ? "btn-disabled pointer-events-none" : ""
-          }`}
-        >
-          Confirm Booking ({selectedSeats.length})
-        </Link>
+        {selectedSeats.length === 0 ? (
+          <button type="button" disabled className="btn btn-primary btn-sm">
+            Confirm Booking (0)
+          </button>
+        ) : (
+          <Link
+            to="/booking-summary"
+            state={{
+              movie,
+              showtime,
+              selectedSeats,
+              totalPrice,
+            }}
+            className="btn btn-primary btn-sm"
+          >
+            Confirm Booking ({selectedSeats.length})
+          </Link>
+        )}
       </div>
     </section>
   );
