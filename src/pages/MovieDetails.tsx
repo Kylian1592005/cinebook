@@ -60,13 +60,21 @@ export default function MovieDetails() {
             {movie.description}
           </p>
 
-          <div className="pt-1">
-            <Link
-              to={`/my-bookings`}
-              className="btn btn-primary btn-sm"
-            >
-              Book Tickets
-            </Link>
+          <div className="space-y-1.5 pt-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-base-content/60">
+              Select Showtime
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {movie.showtimes.map((show) => (
+                <Link
+                  to={`/movies/${movie.id}/seats/${show.id}`}
+                  key={show.id}
+                  className="btn btn-outline btn-primary btn-sm rounded-lg font-medium"
+                >
+                  {show.time}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </div>
