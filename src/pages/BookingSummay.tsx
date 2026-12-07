@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router";
-import type { Movie, ShowTime } from "../types/Movie";
+import type { Movie } from "../types/Movie";
+import type { ShowTime } from "../types/ShowTime";
 
 type BookingSummaryState = {
   movie?: Movie;

@@ -1,3 +1,5 @@
+import type { ShowTime } from "./ShowTime";
+
 export type Genre = "Action" | "Comedy" | "Drama" | "Horror" | "Romance";
 
 export interface Movie {
@@ -9,14 +11,4 @@ export interface Movie {
   genre: Genre;
   description: string;
   showtimes: ShowTime[];
-}
-
-export interface ShowTime {
-  id: string;
-  date: string;
-  time: string;
-  hall: string;
-  format: "2D" | "3D" | "IMAX";
-  price: number;
-  bookedSeats: string[];
 }
