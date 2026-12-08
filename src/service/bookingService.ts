@@ -24,3 +24,14 @@ export function addBooking(booking: Booking): Booking[] {
     return existingBookings;
   }
 }
+
+export function removeBooking(id: string) {
+  const existingBookings = getBookings();
+
+  const updatedBookings = existingBookings.filter(
+    (booking) => booking.id !== id,
+  );
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedBookings));
+  return updatedBookings;
+}
