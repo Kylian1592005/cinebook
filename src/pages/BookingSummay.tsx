@@ -1,6 +1,9 @@
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import type { Movie } from "../types/Movie";
 import type { ShowTime } from "../types/ShowTime";
+import { addBooking } from "../service/bookingService";
+import type { Booking } from "../types/Booking";
+import { useState } from "react";
 
 type BookingSummaryState = {
   movie?: Movie;
@@ -10,8 +13,10 @@ type BookingSummaryState = {
 };
 
 export default function BookingSummary() {
+  const navigate = useNavigate();
   const location = useLocation();
   const state = (location.state as BookingSummaryState | null) ?? null;
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const hasValidBooking =
     Boolean(state?.movie) &&
@@ -43,6 +48,30 @@ export default function BookingSummary() {
 
   const { movie, showtime, selectedSeats } = state;
   const calculatedTotal = selectedSeats.length * showtime.price;
+
+  const handleConfirmBooking = async () => {
+    if (isSubmitting) return;
+
+    const newBooking: Booking = {
+      id: crypto.randomUUID(),
+      movie,
+      showtime,
+      seats: selectedSeats,
+      totalPrice: calculatedTotal,
+      bookingDate: new Date().toISOString(),
+    };
+
+    try {
+      setIsSubmitting(true);
+      await new Promise((resolve) => setTimeout(resolve, 800));
+      addBooking(newBooking);
+      navigate("/my-bookings");
+    } catch (error: unknown) {
+      console.error("Failed to confirm booking:", error);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
@@ -102,12 +131,22 @@ export default function BookingSummary() {
         </div>
 
         <div className="space-y-2.5">
-          <Link
-            to="/my-bookings"
+          <button
+            type="button"
             className="btn btn-primary h-11 w-full rounded-xl text-sm font-semibold"
+            disabled={isSubmitting}
+            onClick={handleConfirmBooking}
           >
-            Confirm Booking
-          </Link>
+            {isSubmitting ? (
+              <>
+                <span className="loading loading-spinner loading-sm" />
+                Confirming...
+              </>
+            ) : (
+              "Confirm Booking"
+            )}
+          </button>
+
           <Link
             to={`/movies/${movie.id}/seats/${showtime.id}`}
             state={{ selectedSeats }}
