@@ -65,7 +65,7 @@ export default function BookingSummary() {
       setIsSubmitting(true);
       await new Promise((resolve) => setTimeout(resolve, 800));
       addBooking(newBooking);
-      navigate("/my-bookings");
+      navigate(`/booking-confirmation/${newBooking.id}`);
     } catch (error: unknown) {
       console.error("Failed to confirm booking:", error);
     } finally {

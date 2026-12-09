@@ -1,11 +1,11 @@
+import { Link } from "react-router";
 import type { Booking } from "../types/Booking";
 
 type BookingCardProps = {
   booking: Booking;
-  onCancel?: (bookingId: string) => void;
 };
 
-export default function BookingCard({ booking, onCancel }: BookingCardProps) {
+export default function BookingCard({ booking }: BookingCardProps) {
   const movie = booking.movie;
   const showtime = booking.showtime;
   const seats = booking.seats;
@@ -74,15 +74,14 @@ export default function BookingCard({ booking, onCancel }: BookingCardProps) {
               </p>
             </div>
 
-            {onCancel && (
-              <button
-                type="button"
-                onClick={() => onCancel(booking.id)}
-                className="btn btn-outline btn-error btn-sm rounded-lg"
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                to={`/booking-confirmation/${booking.id}`}
+                className="btn btn-primary btn-sm rounded-lg"
               >
-                Cancel Booking
-              </button>
-            )}
+                View Ticket
+              </Link>
+            </div>
           </div>
         </div>
       </div>

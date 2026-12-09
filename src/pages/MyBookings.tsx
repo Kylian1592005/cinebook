@@ -1,16 +1,9 @@
-import { useState } from "react";
 import { Link } from "react-router";
-import { getBookings, removeBooking } from "../service/bookingService";
+import { getBookings } from "../service/bookingService";
 import BookingCard from "../components/BookingCard";
-import type { Booking } from "../types/Booking";
 
 export default function MyBookings() {
-  const [bookings, setBookings] = useState<Booking[]>(() => getBookings());
-
-  const handleCancelBooking = (id: string) => {
-    const existedBookings = removeBooking(id);
-    setBookings(existedBookings);
-  };
+  const bookings = getBookings();
 
   if (bookings.length === 0) {
     return (
@@ -45,11 +38,7 @@ export default function MyBookings() {
 
       <div className="space-y-4">
         {bookings.map((booking) => (
-          <BookingCard
-            key={booking.id}
-            booking={booking}
-            onCancel={handleCancelBooking}
-          />
+          <BookingCard key={booking.id} booking={booking} />
         ))}
       </div>
     </section>
