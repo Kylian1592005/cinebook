@@ -17,6 +17,7 @@ export default function BookingSummary() {
   const location = useLocation();
   const state = (location.state as BookingSummaryState | null) ?? null;
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const hasValidBooking =
     Boolean(state?.movie) &&
@@ -60,14 +61,20 @@ export default function BookingSummary() {
       totalPrice: calculatedTotal,
       bookingDate: new Date().toISOString(),
     };
+
     try {
+      setErrorMessage("");
       setIsSubmitting(true);
       updateBookedSeats(String(movie.id), showtime.id, selectedSeats);
       await new Promise((resolve) => setTimeout(resolve, 800));
       addBooking(newBooking);
       navigate(`/booking-confirmation/${newBooking.id}`);
     } catch (error: unknown) {
-      console.error("Failed to confirm booking:", error);
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -131,6 +138,12 @@ export default function BookingSummary() {
         </div>
 
         <div className="space-y-2.5">
+          {errorMessage && (
+            <div role="alert" className="alert alert-error rounded-xl text-sm">
+              <span>{errorMessage}</span>
+            </div>
+          )}
+
           <button
             type="button"
             className="btn btn-primary h-11 w-full rounded-xl text-sm font-semibold"

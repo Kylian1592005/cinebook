@@ -24,7 +24,7 @@ export function addBooking(booking: Booking): Booking[] {
     return updatedBookings;
   } catch (error) {
     console.error("Failed to save booking to localStorage:", error);
-    return existingBookings;
+    throw error;
   }
 }
 
