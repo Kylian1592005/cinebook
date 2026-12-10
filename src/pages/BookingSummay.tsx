@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router";
 import type { Movie } from "../types/Movie";
 import type { ShowTime } from "../types/ShowTime";
-import { addBooking } from "../service/bookingService";
+import { addBooking, updateBookedSeats } from "../service/bookingService";
 import type { Booking } from "../types/Booking";
 import { useState } from "react";
 
@@ -60,9 +60,9 @@ export default function BookingSummary() {
       totalPrice: calculatedTotal,
       bookingDate: new Date().toISOString(),
     };
-
     try {
       setIsSubmitting(true);
+      updateBookedSeats(String(movie.id), showtime.id, selectedSeats);
       await new Promise((resolve) => setTimeout(resolve, 800));
       addBooking(newBooking);
       navigate(`/booking-confirmation/${newBooking.id}`);

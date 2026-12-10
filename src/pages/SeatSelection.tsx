@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Link, useLocation, useParams } from "react-router";
-import { movies } from "../data/movies";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
+import { getMovies } from "../service/bookingService";
 
 const ROWS = ["A", "B", "C", "D", "E"];
 const COLS = [1, 2, 3, 4, 5, 6];
@@ -8,6 +8,7 @@ const COLS = [1, 2, 3, 4, 5, 6];
 export default function SeatSelection() {
   const { movieId, showtimeId } = useParams();
   const location = useLocation();
+  const navigate = useNavigate();
 
   const previousState = location.state as {
     selectedSeats?: string[];
@@ -17,7 +18,7 @@ export default function SeatSelection() {
     previousState?.selectedSeats ?? [],
   );
 
-  const movie = movies.find((item) => String(item.id) === movieId);
+  const movie = getMovies().find((item) => String(item.id) === movieId);
   const showtime = movie?.showtimes.find(
     (item) => String(item.id) === showtimeId,
   );
@@ -47,6 +48,17 @@ export default function SeatSelection() {
   };
 
   const totalPrice = selectedSeats.length * showtime.price;
+
+  const handleConfirmBooking = () => {
+    navigate("/booking-summary", {
+      state: {
+        movie,
+        showtime,
+        selectedSeats,
+        totalPrice,
+      },
+    });
+  };
 
   return (
     <section className="mx-auto max-w-4xl space-y-5 px-4 py-5 sm:px-6">
@@ -153,18 +165,14 @@ export default function SeatSelection() {
             Confirm Booking (0)
           </button>
         ) : (
-          <Link
-            to="/booking-summary"
-            state={{
-              movie,
-              showtime,
-              selectedSeats,
-              totalPrice,
-            }}
+          <button
+            type="button"
+            onClick={handleConfirmBooking}
+            disabled={selectedSeats.length === 0}
             className="btn btn-primary btn-sm"
           >
             Confirm Booking ({selectedSeats.length})
-          </Link>
+          </button>
         )}
       </div>
     </section>
