@@ -1,42 +1,65 @@
+import { useState } from "react";
 import { Link } from "react-router";
-import type { Movie } from "../types/Movie";
+import type { TMDBMovie } from "../types/TMDBMovie";
 
 type MovieCardProps = {
-  movie: Movie;
+  movie: TMDBMovie;
 };
 
+const TMDB_IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
+
 export default function MovieCard({ movie }: MovieCardProps) {
+  const [imgError, setImgError] = useState(false);
+
+  const rawPoster = movie.poster_path?.trim();
+  const posterUrl =
+    !rawPoster || imgError
+      ? null
+      : rawPoster.startsWith("http")
+        ? rawPoster
+        : `${TMDB_IMAGE_BASE_URL}${rawPoster.startsWith("/") ? rawPoster : `/${rawPoster}`}`;
+
   return (
     <Link
       to={`/movies/${movie.id}`}
-      className="group card overflow-hidden rounded-box border border-base-300 bg-base-100 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="card card-compact group border border-base-300 bg-base-100 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md"
     >
-      <figure className="h-64 w-full bg-base-200">
-        <img
-          src={movie.poster}
-          alt={movie.title}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-        />
-      </figure>
-      <div className="card-body justify-between p-5">
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs text-base-content/60">
-              {movie.releaseDate}
-            </span>
-            <span className="badge badge-warning badge-sm font-semibold">
-              ★ {movie.rating.toFixed(1)}
-            </span>
+      <figure className="relative h-64 w-full overflow-hidden bg-base-200">
+        {posterUrl ? (
+          <img
+            src={posterUrl}
+            alt={movie.title}
+            loading="lazy"
+            onError={() => setImgError(true)}
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center px-4 text-center text-xs text-base-content/50">
+            No Poster
           </div>
-          <h2 className="card-title text-lg font-bold transition-colors group-hover:text-primary">
-            {movie.title}
-          </h2>
-          <p className="text-sm text-base-content/70">
-            Browse showtimes and reserve seats for {movie.title}.
-          </p>
+        )}
+        <span className="badge badge-warning badge-sm absolute top-2.5 right-2.5 font-semibold shadow">
+          ★ {movie.vote_average ? movie.vote_average.toFixed(1) : "N/A"}
+        </span>
+      </figure>
+
+      <div className="card-body gap-2 p-4">
+        <div className="flex items-center justify-between gap-2 text-xs text-base-content/60">
+          <span>{movie.release_date || "TBA"}</span>
         </div>
-        <div className="card-actions justify-end pt-3">
-          <span className="btn btn-primary btn-sm">Book Now</span>
+
+        <h2 className="card-title line-clamp-1 text-base font-bold group-hover:text-primary">
+          {movie.title}
+        </h2>
+
+        <p className="line-clamp-2 text-xs leading-relaxed text-base-content/70">
+          {movie.overview ||
+            `Browse showtimes and reserve seats for ${movie.title}.`}
+        </p>
+
+        <div className="card-actions mt-auto items-center justify-between pt-2">
+          <span className="text-xs text-base-content/60">Details</span>
+          <span className="btn btn-primary btn-xs sm:btn-sm">Book Now</span>
         </div>
       </div>
     </Link>
