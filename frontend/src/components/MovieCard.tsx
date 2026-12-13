@@ -24,7 +24,7 @@ export default function MovieCard({ movie }: MovieCardProps) {
       to={`/movies/${movie.id}`}
       className="card card-compact group border border-base-300 bg-base-100 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md"
     >
-      <figure className="relative h-100 w-full overflow-hidden bg-base-200">
+      <figure className="relative h-[400px] w-full overflow-hidden bg-base-200">
         {posterUrl ? (
           <img
             src={posterUrl}
