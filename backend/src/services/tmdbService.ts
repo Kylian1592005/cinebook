@@ -1,25 +1,9 @@
-export async function getPopularMovies() {
-  const url = "https://api.themoviedb.org/3/movie/popular";
+import instance from "../config/tmb.js";
+import type { TMDBMovieResponse } from "../types/TMDBMovie.js";
 
-  try {
-    const response = await fetch(url, {
-      method: "GET",
-      headers: {
-        accept: "application/json",
-        Authorization: `Bearer ${process.env.TMDB_ACCESS_TOKEN}`,
-      },
-    });
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
-    }
-
-    const data = await response.json();
-    return data;
-  } catch (error: unknown) {
-    console.error("Fetch failed:", error);
-    throw error;
-  }
+export async function getPopularMovies(): Promise<TMDBMovieResponse> {
+  const response = await instance.get("/movie/popular");
+  return response.data;
 }
 
 export async function getUpcomingMovies() {
