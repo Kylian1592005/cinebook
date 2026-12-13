@@ -1,5 +1,10 @@
 import { Router } from "express";
-import { getPopularMovies, getUpcomingMovies, searchMovies } from "../services/tmdbService.js";
+import {
+  getMovieDetails,
+  getPopularMovies,
+  getUpcomingMovies,
+  searchMovies,
+} from "../services/tmdbService.js";
 
 const router = Router();
 
@@ -32,6 +37,30 @@ router.get("/upcoming", async (req, res) => {
 
     res.status(500).json({
       error: "Failed to fetch upcoming movies",
+      details: message,
+    });
+  }
+});
+
+router.get("/:movieId", async (req, res) => {
+  const movieId = Number(req.params.movieId);
+  if (!Number.isInteger(movieId) || movieId <= 0) {
+    return res.status(400).json({
+      error: "Invalid movie ID",
+      details: "Movie ID must be a valid positive number",
+    });
+  }
+  try {
+    const movies = await getMovieDetails(movieId);
+    res.status(200).json(movies);
+  } catch (error: unknown) {
+    console.error("Failed to fetch movie details:", error);
+
+    const message =
+      error instanceof Error ? error.message : "An unexpected error occurred";
+
+    res.status(500).json({
+      error: "Failed to fetch movies details",
       details: message,
     });
   }

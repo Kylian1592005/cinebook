@@ -1,10 +1,80 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router";
-import { movies } from "../data/movies";
+import { useQuery } from "@tanstack/react-query";
+import { getMovieDetails } from "../service/movieService";
 
 export default function MovieDetails() {
   const { movieId } = useParams();
+  const [imgError, setImgError] = useState(false);
+  const isValidMovieId =
+    Number.isInteger(Number(movieId)) && Number(movieId) > 0;
+    
+  const {
+    data: movieDetails,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
+    queryKey: ["movieDetails", movieId],
+    queryFn: () => getMovieDetails(Number(movieId)),
+    enabled: isValidMovieId,
+  });
 
-  const movie = movies.find((item) => String(item.id) === movieId);
+  if (isLoading) {
+    return (
+      <section className="mx-auto max-w-5xl space-y-3 px-4 py-5 sm:px-6">
+        <div className="skeleton h-6 w-28" />
+        <div className="flex flex-col gap-5 rounded-box border border-base-300 bg-base-100 p-4 shadow-sm sm:p-6 md:flex-row md:items-start md:gap-6">
+          <div className="skeleton aspect-[2/3] w-full max-w-[220px] shrink-0 self-center rounded-xl sm:max-w-[240px] md:self-start" />
+          <div className="min-w-0 flex-1 space-y-4">
+            <div className="flex gap-2">
+              <div className="skeleton h-5 w-16" />
+              <div className="skeleton h-5 w-12" />
+              <div className="skeleton h-5 w-28" />
+            </div>
+            <div className="skeleton h-9 w-2/3" />
+            <div className="space-y-2">
+              <div className="skeleton h-4 w-full" />
+              <div className="skeleton h-4 w-5/6" />
+              <div className="skeleton h-4 w-4/6" />
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (isError) {
+    return (
+      <section className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
+        <div role="alert" className="alert alert-error shadow-sm">
+          <div className="flex-1">
+            <h3 className="font-semibold">Failed to load movie details</h3>
+            <p className="text-xs opacity-90">
+              {error instanceof Error
+                ? error.message
+                : "An unexpected error occurred."}
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => refetch()}
+              className="btn btn-sm"
+            >
+              Retry
+            </button>
+            <Link to="/movies" className="btn btn-ghost btn-sm">
+              Back to Movies
+            </Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  const movie = movieDetails;
 
   if (!movie) {
     return (
@@ -23,6 +93,11 @@ export default function MovieDetails() {
     );
   }
 
+  const posterUrl =
+    movie.poster_path && !imgError
+      ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+      : null;
+
   return (
     <section className="mx-auto max-w-5xl space-y-3 px-4 py-5 sm:px-6">
       <Link
@@ -33,22 +108,37 @@ export default function MovieDetails() {
       </Link>
 
       <div className="flex flex-col gap-5 rounded-box border border-base-300 bg-base-100 p-4 shadow-sm sm:p-6 md:flex-row md:items-start md:gap-6">
-        <img
-          src={movie.poster}
-          alt={movie.title}
-          className="aspect-[2/3] w-full max-w-[220px] shrink-0 self-center rounded-xl object-cover shadow-md sm:max-w-[240px] md:self-start"
-        />
+        {posterUrl ? (
+          <img
+            src={posterUrl}
+            alt={movie.title}
+            onError={() => setImgError(true)}
+            className="aspect-[2/3] w-full max-w-[220px] shrink-0 self-center rounded-xl object-cover shadow-md sm:max-w-[240px] md:self-start"
+          />
+        ) : (
+          <div className="flex aspect-[2/3] w-full max-w-[220px] shrink-0 items-center justify-center self-center rounded-xl border border-base-300 bg-base-200 px-4 text-center text-xs text-base-content/50 shadow-sm sm:max-w-[240px] md:self-start">
+            No Poster
+          </div>
+        )}
 
         <div className="min-w-0 flex-1 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="badge badge-primary badge-outline badge-sm">
-              {movie.genre}
-            </span>
+            {movie.genres.map((genre) => (
+              <span
+                key={genre.id}
+                className="badge badge-primary badge-outline badge-sm"
+              >
+                {genre.name}
+              </span>
+            ))}
             <span className="badge badge-warning badge-sm font-semibold">
-              ★ {movie.rating.toFixed(1)}
+              ★ {movie.vote_average ? movie.vote_average.toFixed(1) : "N/A"}
             </span>
             <span className="text-xs text-base-content/60">
-              Released {movie.releaseDate}
+              {movie.runtime ? `${movie.runtime} min` : "Runtime N/A"}
+            </span>
+            <span className="text-xs text-base-content/60">
+              Released {movie.release_date || "TBA"}
             </span>
           </div>
 
@@ -57,25 +147,8 @@ export default function MovieDetails() {
           </h1>
 
           <p className="text-sm leading-relaxed text-base-content/80 sm:text-base">
-            {movie.description}
+            {movie.overview || "No overview available."}
           </p>
-
-          <div className="space-y-1.5 pt-1">
-            <p className="text-xs font-semibold uppercase tracking-wider text-base-content/60">
-              Select Showtime
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {movie.showtimes.map((show) => (
-                <Link
-                  to={`/movies/${movie.id}/seats/${show.id}`}
-                  key={show.id}
-                  className="btn btn-outline btn-primary btn-sm rounded-lg font-medium"
-                >
-                  {show.time}
-                </Link>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </section>

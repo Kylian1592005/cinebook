@@ -7,7 +7,12 @@ export async function getPopularMovies(): Promise<TMDBMovieResponse> {
 }
 
 export async function getUpcomingMovies(): Promise<TMDBMovieResponse> {
-  const response = await instance.get("/movie/upcoming")
+  const response = await instance.get("/movie/upcoming");
+  return response.data;
+}
+
+export async function getMovieDetails(movieId: number) {
+  const response = await instance.get(`/movie/${movieId}`);
   return response.data;
 }
 
