@@ -6,12 +6,8 @@ export async function getPopularMovies(): Promise<TMDBMovieResponse> {
   return response.data;
 }
 
-// export async function getUpcomingMovies(): Promise<TMDBMovieResponse> {
-//   const response = await fetch(`${API_BASE_URL}/api/movies/upcoming`);
+export async function getUpcomingMovies(): Promise<TMDBMovieResponse> {
+ const response = await instance.get("/api/movies/upcoming");
+  return response.data;
+}
 
-//   if (!response.ok) {
-//     throw new Error("Failed to fetch upcoming movies");
-//   }
-
-//   return response.json();
-// }

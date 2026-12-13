@@ -56,8 +56,8 @@ export default function Home() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-base-300 pb-3">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-2xl font-bold tracking-tight">Now Showing</h2>
-              <span className="badge badge-primary badge-sm">Live</span>
+              <h2 className="text-2xl font-bold tracking-tight">Popular Movies</h2>
+              <span className="badge badge-outline badge-sm">Popular</span>
             </div>
             <p className="text-sm text-base-content/60">
               Top movies currently playing in theaters
