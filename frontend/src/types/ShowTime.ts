@@ -1,4 +1,5 @@
-export interface ShowTime {
+export type Showtime = {
+  movieId: number;
   id: string;
   date: string;
   time: string;

@@ -1,9 +1,13 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { getBookings } from "../service/bookingService";
 import confirmedIcon from "../assets/confirm.png";
 
+const TMDB_IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
+
 export default function BookingConfirmation() {
   const { bookingId } = useParams();
+  const [imgError, setImgError] = useState(false);
 
   const booking = getBookings().find((item) => item.id === bookingId);
 
@@ -32,6 +36,14 @@ export default function BookingConfirmation() {
   const showtime = booking.showtime;
   const seats = booking.seats;
 
+  const rawPoster = movie.poster_path?.trim();
+  const posterUrl =
+    !rawPoster || imgError
+      ? null
+      : rawPoster.startsWith("http")
+        ? rawPoster
+        : `${TMDB_IMAGE_BASE_URL}${rawPoster.startsWith("/") ? rawPoster : `/${rawPoster}`}`;
+
   return (
     <section className="mx-auto max-w-2xl px-4 py-6 sm:px-6">
       <div className="overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-md">
@@ -51,11 +63,18 @@ export default function BookingConfirmation() {
 
         <div className="space-y-5 p-5 sm:p-7">
           <div className="flex items-start gap-4 sm:gap-5">
-            <img
-              src={movie.poster}
-              alt={movie.title}
-              className="aspect-[2/3] w-20 shrink-0 rounded-xl object-cover shadow-sm sm:w-24"
-            />
+            {posterUrl ? (
+              <img
+                src={posterUrl}
+                alt={movie.title}
+                onError={() => setImgError(true)}
+                className="aspect-[2/3] w-20 shrink-0 rounded-xl object-cover shadow-sm sm:w-24"
+              />
+            ) : (
+              <div className="flex aspect-[2/3] w-20 shrink-0 items-center justify-center rounded-xl border border-base-300 bg-base-200 px-2 text-center text-xs text-base-content/50 shadow-sm sm:w-24">
+                No Poster
+              </div>
+            )}
 
             <div className="min-w-0 flex-1 space-y-1.5">
               <span className="badge badge-outline font-mono text-xs">

@@ -1,13 +1,15 @@
 import { Link, useLocation, useNavigate } from "react-router";
-import type { Movie } from "../types/Movie";
-import type { ShowTime } from "../types/ShowTime";
 import { addBooking, updateBookedSeats } from "../service/bookingService";
 import type { Booking } from "../types/Booking";
 import { useState } from "react";
+import type { TMDBMovieDetails } from "../types/TMDBMovieDetails";
+import type { Showtime } from "../types/ShowTime";
+
+const TMDB_IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
 type BookingSummaryState = {
-  movie?: Movie;
-  showtime?: ShowTime;
+  movie?: TMDBMovieDetails;
+  showtime?: Showtime;
   selectedSeats?: string[];
   totalPrice?: number;
 };
@@ -18,6 +20,7 @@ export default function BookingSummary() {
   const state = (location.state as BookingSummaryState | null) ?? null;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [imgError, setImgError] = useState(false);
 
   const hasValidBooking =
     Boolean(state?.movie) &&
@@ -65,7 +68,7 @@ export default function BookingSummary() {
     try {
       setErrorMessage("");
       setIsSubmitting(true);
-      updateBookedSeats(String(movie.id), showtime.id, selectedSeats);
+      updateBookedSeats(Number(movie.id), showtime.id, selectedSeats);
       await new Promise((resolve) => setTimeout(resolve, 800));
       addBooking(newBooking);
       navigate(`/booking-confirmation/${newBooking.id}`);
@@ -80,6 +83,14 @@ export default function BookingSummary() {
     }
   };
 
+  const rawPoster = movie.poster_path?.trim();
+  const posterUrl =
+    !rawPoster || imgError
+      ? null
+      : rawPoster.startsWith("http")
+        ? rawPoster
+        : `${TMDB_IMAGE_BASE_URL}${rawPoster.startsWith("/") ? rawPoster : `/${rawPoster}`}`;
+
   return (
     <section className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
       <div className="rounded-2xl border border-base-300 bg-base-100 p-5 shadow-md sm:p-7">
@@ -89,11 +100,18 @@ export default function BookingSummary() {
 
         {/* Movie & Showtime Info */}
         <div className="mt-5 flex items-start gap-4 border-b border-base-300 pb-6 sm:gap-5">
-          <img
-            src={movie.poster}
-            alt={movie.title}
-            className="aspect-[2/3] w-24 shrink-0 rounded-xl object-cover shadow-sm sm:w-28"
-          />
+          {posterUrl ? (
+            <img
+              src={posterUrl}
+              alt={movie.title}
+              onError={() => setImgError(true)}
+              className="aspect-[2/3] w-24 shrink-0 rounded-xl object-cover shadow-sm sm:w-28"
+            />
+          ) : (
+            <div className="flex aspect-[2/3] w-24 shrink-0 items-center justify-center rounded-xl border border-base-300 bg-base-200 px-2 text-center text-xs text-base-content/50 shadow-sm sm:w-28">
+              No Poster
+            </div>
+          )}
 
           <div className="min-w-0 space-y-1">
             <h2 className="text-lg font-bold leading-snug sm:text-xl">

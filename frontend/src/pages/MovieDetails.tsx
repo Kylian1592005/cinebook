@@ -2,13 +2,15 @@ import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { getMovieDetails } from "../service/movieService";
+import { getShowtimes } from "../service/bookingService";
 
 export default function MovieDetails() {
   const { movieId } = useParams();
   const [imgError, setImgError] = useState(false);
-  const isValidMovieId =
-    Number.isInteger(Number(movieId)) && Number(movieId) > 0;
-    
+
+  const numericMovieId = Number(movieId);
+  const isValidMovieId = Number.isInteger(numericMovieId) && numericMovieId > 0;
+
   const {
     data: movieDetails,
     isLoading,
@@ -17,7 +19,7 @@ export default function MovieDetails() {
     refetch,
   } = useQuery({
     queryKey: ["movieDetails", movieId],
-    queryFn: () => getMovieDetails(Number(movieId)),
+    queryFn: () => getMovieDetails(numericMovieId),
     enabled: isValidMovieId,
   });
 
@@ -38,6 +40,10 @@ export default function MovieDetails() {
               <div className="skeleton h-4 w-full" />
               <div className="skeleton h-4 w-5/6" />
               <div className="skeleton h-4 w-4/6" />
+            </div>
+            <div className="flex gap-2 pt-2">
+              <div className="skeleton h-12 w-32 rounded-lg" />
+              <div className="skeleton h-12 w-32 rounded-lg" />
             </div>
           </div>
         </div>
@@ -92,6 +98,8 @@ export default function MovieDetails() {
       </section>
     );
   }
+
+  const movieShowtimes = isValidMovieId ? getShowtimes(numericMovieId) : [];
 
   const posterUrl =
     movie.poster_path && !imgError
@@ -149,6 +157,38 @@ export default function MovieDetails() {
           <p className="text-sm leading-relaxed text-base-content/80 sm:text-base">
             {movie.overview || "No overview available."}
           </p>
+
+          <div className="space-y-2 pt-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-base-content/60">
+              Select Showtime
+            </p>
+
+            {movieShowtimes.length > 0 ? (
+              <div className="flex flex-wrap gap-2.5">
+                {movieShowtimes.map((show) => (
+                  <Link
+                    key={show.id}
+                    to={`/movies/${movie.id}/seats/${show.id}`}
+                    className="btn btn-outline btn-primary h-auto flex-col items-start gap-0.5 rounded-xl px-3.5 py-2 text-left font-normal"
+                  >
+                    <div className="flex w-full items-center justify-between gap-3">
+                      <span className="font-semibold">{show.time}</span>
+                      <span className="badge badge-neutral badge-xs">
+                        {show.format}
+                      </span>
+                    </div>
+                    <span className="text-[11px] opacity-75">
+                      {show.date} · {show.hall} · ${show.price}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm text-base-content/60">
+                No showtimes scheduled for this movie yet.
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </section>

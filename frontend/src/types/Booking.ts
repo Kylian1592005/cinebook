@@ -1,10 +1,10 @@
-import type { Movie } from "./Movie";
-import type { ShowTime } from "./ShowTime";
+import type { Showtime } from "./ShowTime";
+import type { TMDBMovieDetails } from "./TMDBMovieDetails";
 
 export interface Booking {
   id: string;
-  movie: Movie;
-  showtime: ShowTime;
+  movie: TMDBMovieDetails;
+  showtime: Showtime;
   seats: string[];
   totalPrice: number;
   bookingDate: string;

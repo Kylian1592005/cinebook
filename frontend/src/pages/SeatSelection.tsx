@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
-import { getMovies } from "../service/bookingService";
+import { useQuery } from "@tanstack/react-query";
+import { getMovieDetails } from "../service/movieService";
+import { getShowtimes } from "../service/bookingService";
 
 const ROWS = ["A", "B", "C", "D", "E"];
 const COLS = [1, 2, 3, 4, 5, 6];
@@ -18,9 +20,31 @@ export default function SeatSelection() {
     previousState?.selectedSeats ?? [],
   );
 
-  const movie = getMovies().find((item) => String(item.id) === movieId);
-  const showtime = movie?.showtimes.find(
-    (item) => String(item.id) === showtimeId,
+  const numericMovieId = Number(movieId);
+  const isValidMovieId = Number.isInteger(numericMovieId) && numericMovieId > 0;
+
+  const {
+    data: movie,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
+    queryKey: ["movieDetails", movieId],
+    queryFn: () => getMovieDetails(numericMovieId),
+    enabled: isValidMovieId,
+  });
+
+  const toggleSeat = (seatId: string) => {
+    setSelectedSeats((prev) =>
+      prev.includes(seatId)
+        ? prev.filter((seat) => seat !== seatId)
+        : [...prev, seatId],
+    );
+  };
+
+  const showtime = getShowtimes(numericMovieId).find(
+    (item) => item.id === showtimeId,
   );
 
   if (!movie || !showtime) {
@@ -39,14 +63,6 @@ export default function SeatSelection() {
     );
   }
 
-  const toggleSeat = (seatId: string) => {
-    setSelectedSeats((prev) =>
-      prev.includes(seatId)
-        ? prev.filter((seat) => seat !== seatId)
-        : [...prev, seatId],
-    );
-  };
-
   const totalPrice = selectedSeats.length * showtime.price;
 
   const handleConfirmBooking = () => {
@@ -59,6 +75,62 @@ export default function SeatSelection() {
       },
     });
   };
+
+  if (!isValidMovieId) {
+    return (
+      <section className="mx-auto flex min-h-[50vh] max-w-xl flex-col items-center justify-center px-4 py-8 text-center">
+        <h1 className="text-2xl font-extrabold tracking-tight">
+          Invalid movie ID
+        </h1>
+        <p className="mt-1.5 text-sm text-base-content/70">
+          The movie link is invalid. Please choose a valid movie and showtime.
+        </p>
+        <Link to="/movies" className="btn btn-primary btn-sm mt-4">
+          Back to Movies
+        </Link>
+      </section>
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <section className="mx-auto max-w-4xl space-y-5 px-4 py-5 sm:px-6">
+        <div className="skeleton h-6 w-32" />
+        <div className="skeleton h-20 w-full rounded-box" />
+        <div className="skeleton h-72 w-full rounded-box" />
+        <div className="skeleton h-16 w-full rounded-box" />
+      </section>
+    );
+  }
+
+  if (isError) {
+    return (
+      <section className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
+        <div role="alert" className="alert alert-error shadow-sm">
+          <div className="flex-1">
+            <h3 className="font-semibold">Failed to load movie details</h3>
+            <p className="text-xs opacity-90">
+              {error instanceof Error
+                ? error.message
+                : "An unexpected error occurred."}
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => refetch()}
+              className="btn btn-sm"
+            >
+              Retry
+            </button>
+            <Link to="/movies" className="btn btn-ghost btn-sm">
+              Back to Movies
+            </Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="mx-auto max-w-4xl space-y-5 px-4 py-5 sm:px-6">
@@ -103,7 +175,9 @@ export default function SeatSelection() {
               <div className="flex gap-1.5 sm:gap-2">
                 {COLS.map((col) => {
                   const seatId = `${row}${col}`;
-                  const isBooked = showtime.bookedSeats.includes(seatId);
+                  const isBooked = Array.isArray(showtime.bookedSeats)
+                    ? showtime.bookedSeats.includes(seatId)
+                    : false;
                   const isSelected = selectedSeats.includes(seatId);
 
                   return (
@@ -160,20 +234,14 @@ export default function SeatSelection() {
           </p>
         </div>
 
-        {selectedSeats.length === 0 ? (
-          <button type="button" disabled className="btn btn-primary btn-sm">
-            Confirm Booking (0)
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={handleConfirmBooking}
-            disabled={selectedSeats.length === 0}
-            className="btn btn-primary btn-sm"
-          >
-            Confirm Booking ({selectedSeats.length})
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={handleConfirmBooking}
+          disabled={selectedSeats.length === 0}
+          className="btn btn-primary btn-sm"
+        >
+          Confirm Booking ({selectedSeats.length})
+        </button>
       </div>
     </section>
   );

@@ -1,9 +1,9 @@
-import { movies } from "../data/movies";
+import { showtimes } from "../data/showtimes";
 import type { Booking } from "../types/Booking";
-import type { Movie } from "../types/Movie";
+import type { Showtime } from "../types/ShowTime";
 
 const STORAGE_KEY = "cinebook-bookings";
-const MOVIES_STORAGE_KEY = "cinebook-movies";
+const SHOWTIMES_STORAGE_KEY = "cinebook-showtimes";
 
 export function getBookings(): Booking[] {
   try {
@@ -28,9 +28,8 @@ export function addBooking(booking: Booking): Booking[] {
   }
 }
 
-export function removeBooking(id: string) {
+export function removeBooking(id: string): Booking[] {
   const existingBookings = getBookings();
-
   const updatedBookings = existingBookings.filter(
     (booking) => booking.id !== id,
   );
@@ -39,68 +38,62 @@ export function removeBooking(id: string) {
   return updatedBookings;
 }
 
-export function getMovies(): Movie[] {
+export function getAllShowtimes(): Showtime[] {
   try {
-    const raw = localStorage.getItem(MOVIES_STORAGE_KEY);
+    const raw = localStorage.getItem(SHOWTIMES_STORAGE_KEY);
 
     if (raw) {
-      return JSON.parse(raw) as Movie[];
+      return JSON.parse(raw) as Showtime[];
     }
   } catch (error) {
-    console.error("Failed to read movies from localStorage:", error);
+    console.error("Failed to retrieve showtimes from localStorage:", error);
   }
 
-  return movies;
+  return showtimes;
+}
+
+export function getShowtimes(movieId: number): Showtime[] {
+  return getAllShowtimes().filter((showtime) => showtime.movieId === movieId);
 }
 
 export function updateBookedSeats(
-  movieId: string,
+  movieId: number,
   showtimeId: string,
   newSeats: string[],
 ): string[] {
-  const existingMovies = getMovies();
+  const existingShowtimes = getAllShowtimes();
 
-  const targetMovie = existingMovies.find(
-    (movie) => String(movie.id) === String(movieId),
+  const targetShowtime = existingShowtimes.find(
+    (showtime) => showtime.movieId === movieId && showtime.id === showtimeId,
   );
-  if (!targetMovie) {
-    throw new Error(`Movie not found for id: ${movieId}`);
-  }
 
-  const targetShowtime = targetMovie.showtimes.find(
-    (showtime) => String(showtime.id) === String(showtimeId),
-  );
   if (!targetShowtime) {
-    throw new Error(
-      `Showtime not found for id: ${showtimeId} in movie: ${movieId}`,
-    );
+    throw new Error(`Showtime not found: ${showtimeId}`);
   }
 
   const currentBookedSeats = targetShowtime.bookedSeats ?? [];
-  const hasConflict = newSeats.some((seat) => currentBookedSeats.includes(seat));
+
+  const hasConflict = newSeats.some((seat) =>
+    currentBookedSeats.includes(seat),
+  );
+
   if (hasConflict) {
     throw new Error("Some selected seats are already booked.");
   }
 
   const updatedSeats = [...new Set([...currentBookedSeats, ...newSeats])];
 
-  const updatedMovies = existingMovies.map((movie) => {
-    if (String(movie.id) !== movieId) {
-      return movie;
-    }
-
-    return {
-      ...movie,
-      showtimes: movie.showtimes.map((showtime) =>
-        String(showtime.id) === String(showtimeId)
-          ? { ...showtime, bookedSeats: updatedSeats }
-          : showtime,
-      ),
-    };
-  });
+  const updatedShowtimes = existingShowtimes.map((showtime) =>
+    showtime.movieId === movieId && showtime.id === showtimeId
+      ? { ...showtime, bookedSeats: updatedSeats }
+      : showtime,
+  );
 
   try {
-    localStorage.setItem(MOVIES_STORAGE_KEY, JSON.stringify(updatedMovies));
+    localStorage.setItem(
+      SHOWTIMES_STORAGE_KEY,
+      JSON.stringify(updatedShowtimes),
+    );
   } catch (error) {
     console.error("Failed to update booked seats in localStorage:", error);
     throw error;
