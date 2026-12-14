@@ -14,13 +14,6 @@ app.get("/", (req, res) => {
   res.send("CineBook Backend is running!");
 });
 
-app.get("/api/health", (req, res) => {
-  res.json({
-    status: "success",
-    message: "CineBook API is running",
-  });
-});
-
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
