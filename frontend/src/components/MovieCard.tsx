@@ -1,43 +1,24 @@
-import { useState } from "react";
 import { Link } from "react-router";
 import type { TMDBMovie } from "../types/TMDBMovie";
+import MoviePoster from "./MoviePoster";
 
 type MovieCardProps = {
   movie: TMDBMovie;
 };
 
-const TMDB_IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
-
 export default function MovieCard({ movie }: MovieCardProps) {
-  const [imgError, setImgError] = useState(false);
-
-  const rawPoster = movie.poster_path?.trim();
-  const posterUrl =
-    !rawPoster || imgError
-      ? null
-      : rawPoster.startsWith("http")
-        ? rawPoster
-        : `${TMDB_IMAGE_BASE_URL}${rawPoster.startsWith("/") ? rawPoster : `/${rawPoster}`}`;
-
   return (
     <Link
       to={`/movies/${movie.id}`}
       className="card card-compact group border border-base-300 bg-base-100 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md"
     >
       <figure className="relative h-[400px] w-full overflow-hidden bg-base-200">
-        {posterUrl ? (
-          <img
-            src={posterUrl}
-            alt={movie.title}
-            loading="lazy"
-            onError={() => setImgError(true)}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center px-4 text-center text-xs text-base-content/50">
-            No Poster
-          </div>
-        )}
+        <MoviePoster
+          posterPath={movie.poster_path}
+          title={movie.title}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
         <span className="badge badge-warning badge-sm absolute top-2.5 right-2.5 font-semibold shadow">
           ★ {movie.vote_average ? movie.vote_average.toFixed(1) : "N/A"}
         </span>

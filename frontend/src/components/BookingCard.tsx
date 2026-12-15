@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import type { Booking } from "../types/Booking";
+import MoviePoster from "./MoviePoster";
 
 type BookingCardProps = {
   booking: Booking;
@@ -13,9 +14,9 @@ export default function BookingCard({ booking }: BookingCardProps) {
   return (
     <div className="card md:card-side bg-base-100 shadow-xl border border-base-300 overflow-hidden max-w-2xl mx-auto">
       <figure className="md:w-48 shrink-0 bg-base-200">
-        <img
-          src={movie.poster}
-          alt={movie.title || "Movie Poster"}
+        <MoviePoster
+          posterPath={movie.poster_path}
+          title={movie.title || "Movie Poster"}
           className="w-full h-64 md:h-full object-cover"
         />
       </figure>
@@ -51,7 +52,7 @@ export default function BookingCard({ booking }: BookingCardProps) {
               Selected Seats ({seats.length || 0})
             </p>
             <div className="flex flex-wrap gap-1.5">
-              {seats?.map((seat) => (
+              {seats.map((seat) => (
                 <span
                   key={seat}
                   className="badge badge-primary badge-sm font-semibold"
