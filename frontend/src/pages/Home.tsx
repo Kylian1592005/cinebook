@@ -3,26 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import HeroSection from "../components/HeroSection";
 import MovieCard from "../components/MovieCard";
 import { getPopularMovies, getUpcomingMovies } from "../service/movieService";
-
-function MovieSectionSkeleton() {
-  return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {[1, 2, 3].map((n) => (
-        <div
-          key={n}
-          className="card border border-base-300 bg-base-100 shadow-sm"
-        >
-          <div className="skeleton h-64 w-full rounded-b-none" />
-          <div className="card-body gap-3 p-4">
-            <div className="skeleton h-4 w-2/3" />
-            <div className="skeleton h-3 w-full" />
-            <div className="skeleton h-8 w-24 self-end" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
+import MovieGridSkeleton from "../components/MovieGridSkeleton";
 
 export default function Home() {
   const {
@@ -69,7 +50,7 @@ export default function Home() {
         </div>
 
         {isPopularLoading ? (
-          <MovieSectionSkeleton />
+          <MovieGridSkeleton />
         ) : isPopularError ? (
           <div role="alert" className="alert alert-error">
             <span>{popularError.message}</span>
@@ -108,7 +89,7 @@ export default function Home() {
         </div>
 
         {isUpcomingLoading ? (
-          <MovieSectionSkeleton />
+          <MovieGridSkeleton />
         ) : isUpcomingError ? (
           <div role="alert" className="alert alert-error">
             <span>{upcomingError.message}</span>

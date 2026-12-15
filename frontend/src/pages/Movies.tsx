@@ -5,27 +5,7 @@ import Pagination from "../components/Pagination";
 import { useQuery } from "@tanstack/react-query";
 import { getAllMovies } from "../service/movieService";
 import { GENRE_ID_MAP, type GenreFilterValue } from "../types/TMDBMovieGenre";
-
-function MovieSectionSkeleton({ count = 3 }: { count?: number }) {
-  return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {Array.from({ length: count }).map((_, index) => (
-        <div
-          key={index}
-          className="card border border-base-300 bg-base-100 shadow-sm"
-        >
-          <div className="skeleton h-64 w-full rounded-b-none" />
-          <div className="card-body gap-3 p-4">
-            <div className="skeleton h-4 w-2/3" />
-            <div className="skeleton h-3 w-full" />
-            <div className="skeleton h-8 w-24 self-end" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
+import MovieGridSkeleton from "../components/MovieGridSkeleton";
 
 export default function Movies() {
   const [searchMovie, setSearchMovie] = useState("");
@@ -93,7 +73,7 @@ export default function Movies() {
       />
 
       {isLoading ? (
-        <MovieSectionSkeleton />
+        <MovieGridSkeleton />
       ) : (
         <MovieCardList
           currentItems={filteredMovies}
