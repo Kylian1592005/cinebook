@@ -1,9 +1,9 @@
-import type { Movie } from "../types/Movie";
-import type { GenreFilterValue } from "./GenreFilter";
+import type { TMDBMovie } from "../types/TMDBMovie";
+import type { GenreFilterValue } from "../types/TMDBMovieGenre";
 import MovieCard from "./MovieCard";
 
 type MovieCardListProps = {
-  currentItems: Movie[];
+  currentItems: TMDBMovie[];
   selectedGenre: GenreFilterValue;
   onResetFilters: () => void;
 };
@@ -17,7 +17,7 @@ export default function MovieCardList({
     <div className="flex w-full flex-col gap-6">
       {currentItems.length > 0 ? (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {currentItems.map((movie: Movie) => (
+          {currentItems.map((movie) => (
             <MovieCard key={movie.id} movie={movie} />
           ))}
         </div>

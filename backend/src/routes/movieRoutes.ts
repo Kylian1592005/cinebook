@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+  getAllMovies,
   getMovieDetails,
   getPopularMovies,
   getUpcomingMovies,
@@ -7,6 +8,33 @@ import {
 } from "../services/tmdbService.js";
 
 const router = Router();
+
+router.get("/", async (req, res) => {
+  try {
+    const pageParam = req.query.page;
+    const page = pageParam !== undefined ? Number(pageParam) : 1;
+
+    if (!Number.isInteger(page) || page < 1) {
+      res.status(400).json({
+        error: "Invalid page parameter. Page must be a positive integer.",
+      });
+      return;
+    }
+
+    const movies = await getAllMovies(page);
+    res.status(200).json(movies);
+  } catch (error: unknown) {
+    console.log("Failed to fetch all movies:", error);
+
+    const message =
+      error instanceof Error ? error.message : "An unexpected error occurred";
+
+    res.status(500).json({
+      error: "Failed to fetch all movies",
+      details: message,
+    });
+  }
+});
 
 router.get("/popular", async (req, res) => {
   try {

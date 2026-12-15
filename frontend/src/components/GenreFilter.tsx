@@ -1,6 +1,4 @@
-import type { Genre } from "../types/Movie";
-
-export type GenreFilterValue = "All" | Genre;
+import type { GenreFilterValue } from "../types/TMDBMovieGenre";
 
 type GenreFilterProps = {
   selectedGenre: GenreFilterValue;
@@ -10,10 +8,14 @@ type GenreFilterProps = {
 const GENRES: readonly GenreFilterValue[] = [
   "All",
   "Action",
+  "Adventure",
+  "Animation",
   "Comedy",
+  "Crime",
   "Drama",
+  "History",
   "Horror",
-  "Romance",
+  "Thriller",
 ];
 
 export default function GenreFilter({

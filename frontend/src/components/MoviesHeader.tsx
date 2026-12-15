@@ -1,5 +1,6 @@
 import searchIcon from "../assets/search.png";
-import GenreFilter, { type GenreFilterValue } from "./GenreFilter";
+import type { GenreFilterValue } from "../types/TMDBMovieGenre";
+import GenreFilter from "./GenreFilter";
 
 type MoviesHeaderProps = {
   selectedGenre: GenreFilterValue;

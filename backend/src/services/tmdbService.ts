@@ -1,6 +1,17 @@
 import instance from "../config/tmb.js";
 import type { TMDBMovieResponse } from "../types/TMDBMovie.js";
 
+export async function getAllMovies(
+  page: number = 1,
+): Promise<TMDBMovieResponse> {
+  const response = await instance.get("/discover/movie", {
+    params: {
+      page,
+    },
+  });
+  return response.data;
+}
+
 export async function getPopularMovies(): Promise<TMDBMovieResponse> {
   const response = await instance.get("/movie/popular");
   return response.data;
