@@ -20,7 +20,9 @@ export default function BookingSummary() {
   const state = (location.state as BookingSummaryState | null) ?? null;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [imgError, setImgError] = useState(false);
+  const [failedPosterKey, setFailedPosterKey] = useState<string | null>(null);
+  const posterKey = `${state?.movie?.id ?? ""}:${state?.movie?.poster_path ?? ""}`;
+  const imgError = failedPosterKey === posterKey;
 
   const hasValidBooking =
     Boolean(state?.movie) &&
@@ -69,7 +71,6 @@ export default function BookingSummary() {
       setErrorMessage("");
       setIsSubmitting(true);
       updateBookedSeats(Number(movie.id), showtime.id, selectedSeats);
-      await new Promise((resolve) => setTimeout(resolve, 800));
       addBooking(newBooking);
       navigate(`/booking-confirmation/${newBooking.id}`);
     } catch (error: unknown) {
@@ -104,7 +105,7 @@ export default function BookingSummary() {
             <img
               src={posterUrl}
               alt={movie.title}
-              onError={() => setImgError(true)}
+              onError={() => setFailedPosterKey(posterKey)}
               className="aspect-[2/3] w-24 shrink-0 rounded-xl object-cover shadow-sm sm:w-28"
             />
           ) : (
