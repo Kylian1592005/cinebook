@@ -3,7 +3,7 @@ import MoviesHeader from "../components/MoviesHeader";
 import MovieCardList from "../components/MovieCardList";
 import Pagination from "../components/Pagination";
 import { useQuery } from "@tanstack/react-query";
-import { getAllMovies } from "../service/movieService";
+import { getAllMovies, searchMovies } from "../service/movieService";
 import { GENRE_ID_MAP, type GenreFilterValue } from "../types/TMDBMovieGenre";
 import MovieGridSkeleton from "../components/MovieGridSkeleton";
 
@@ -17,8 +17,11 @@ export default function Movies() {
     isError,
     isLoading,
   } = useQuery({
-    queryKey: ["movies", currentPage],
-    queryFn: () => getAllMovies(currentPage, selectedGenreId),
+    queryKey: ["movies", currentPage, selectedGenre, searchMovie],
+    queryFn: () =>
+      searchMovie
+        ? searchMovies(query, currentPage)
+        : getAllMovies(currentPage, selectedGenreId),
   });
 
   const query = searchMovie.trim().toLowerCase();

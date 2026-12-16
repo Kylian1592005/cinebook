@@ -1,13 +1,17 @@
 import instance from "../config/tmb.js";
-import type { TMDBMovieDetails, TMDBMovieResponse } from "../types/TMDBMovie.js";
+import type {
+  TMDBMovieDetails,
+  TMDBMovieResponse,
+} from "../types/TMDBMovie.js";
 
 export async function getAllMovies(
-  page: number = 1, genreId?: number
+  page: number = 1,
+  genreId?: number,
 ): Promise<TMDBMovieResponse> {
   const response = await instance.get("/discover/movie", {
     params: {
       page,
-      with_genres: genreId
+      with_genres: genreId,
     },
   });
   return response.data;
@@ -23,33 +27,33 @@ export async function getUpcomingMovies(): Promise<TMDBMovieResponse> {
   return response.data;
 }
 
-export async function getMovieDetails(movieId: number): Promise<TMDBMovieDetails> {
+export async function getMovieDetails(
+  movieId: number,
+): Promise<TMDBMovieDetails> {
   const response = await instance.get(`/movie/${movieId}`);
   return response.data;
 }
 
-export async function searchMovies(query: string) {
-  const params = new URLSearchParams({
-    query,
-    language: "en-US",
-    page: "1",
-  });
-
-  const url = `https://api.themoviedb.org/3/search/movie?${params}`;
-
-  const response = await fetch(url, {
-    method: "GET",
-    headers: {
-      accept: "application/json",
-      Authorization: `Bearer ${process.env.TMDB_ACCESS_TOKEN}`,
+export async function searchMovies(
+  query: string,
+  page: number = 1,
+  genreId?: number,
+): Promise<TMDBMovieResponse> {
+  const response = await instance.get<TMDBMovieResponse>("/search/movie", {
+    params: {
+      query,
+      page,
     },
   });
 
-  if (!response.ok) {
-    throw new Error(
-      `TMDB API error: ${response.status} ${response.statusText}`,
-    );
+  if (genreId !== undefined) {
+    return {
+      ...response.data,
+      results: response.data.results.filter((movie) =>
+        movie.genre_ids.includes(genreId),
+      ),
+    };
   }
 
-  return await response.json();
+  return response.data;
 }
