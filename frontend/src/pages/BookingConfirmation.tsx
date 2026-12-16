@@ -29,9 +29,7 @@ export default function BookingConfirmation() {
     );
   }
 
-  const movie = booking.movie;
-  const showtime = booking.showtime;
-  const seats = booking.seats;
+  const { movie, showtime, seats } = booking;
 
   return (
     <section className="mx-auto max-w-2xl px-4 py-6 sm:px-6">
