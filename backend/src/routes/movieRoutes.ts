@@ -12,8 +12,9 @@ const router = Router();
 router.get("/", async (req, res) => {
   try {
     const pageParam = req.query.page;
-    const page = pageParam !== undefined ? Number(pageParam) : 1;
+    const genreParam = req.query.with_genres;
 
+    const page = pageParam !== undefined ? Number(pageParam) : 1;
     if (!Number.isInteger(page) || page < 1) {
       res.status(400).json({
         error: "Invalid page parameter. Page must be a positive integer.",
@@ -21,7 +22,20 @@ router.get("/", async (req, res) => {
       return;
     }
 
-    const movies = await getAllMovies(page);
+    const genreId =
+      genreParam !== undefined && genreParam !== ""
+        ? Number(genreParam)
+        : undefined;
+
+    if (genreId !== undefined && (!Number.isInteger(genreId) || genreId < 1)) {
+      res.status(400).json({
+        error:
+          "Invalid with_genres parameter. Genre ID must be a positive integer.",
+      });
+      return;
+    }
+
+    const movies = await getAllMovies(page, genreId);
     res.status(200).json(movies);
   } catch (error: unknown) {
     console.log("Failed to fetch all movies:", error);

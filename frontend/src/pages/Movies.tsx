@@ -18,7 +18,7 @@ export default function Movies() {
     isLoading,
   } = useQuery({
     queryKey: ["movies", currentPage],
-    queryFn: () => getAllMovies(currentPage),
+    queryFn: () => getAllMovies(currentPage, selectedGenreId),
   });
 
   const query = searchMovie.trim().toLowerCase();

@@ -3,11 +3,12 @@ import type { TMDBMovieDetails } from "../types/TMDBMovieDetails";
 import instance from "./api";
 
 export async function getAllMovies(
-  page: number = 1,
+  page: number = 1, genreId?: number
 ): Promise<TMDBMovieResponse> {
   const response = await instance.get("/movies", {
     params: {
       page,
+      with_genres: genreId
     },
   });
   return response.data;
