@@ -1,4 +1,4 @@
-import type { Showtime } from "../types/ShowTime";
+import type { Showtime } from "@project/shared";
 
 export const showtimes: Showtime[] = [
   // Fight Club (TMDB ID: 550)

@@ -12,7 +12,12 @@ export interface TMDBMovieResponse {
   page: number;
   results: TMDBMovie[];
   total_pages: number;
-  total_results: number
+  total_results: number;
+}
+
+export interface TMDBMovieGenre {
+  id: number;
+  name: string;
 }
 
 export interface TMDBMovieDetails {
@@ -24,10 +29,27 @@ export interface TMDBMovieDetails {
   release_date: string;
   vote_average: number;
   runtime: number | null;
-  genres: {
-    id: number;
-    name: string;
-  }[];
+  genres: TMDBMovieGenre[];
   tagline: string;
   status: string;
+}
+
+export interface Showtime {
+  movieId: number;
+  id: string;
+  date: string;
+  time: string;
+  hall: string;
+  format: "2D" | "3D" | "IMAX";
+  price: number;
+  bookedSeats: string[];
+}
+
+export interface Booking {
+  id: string;
+  movie: TMDBMovieDetails;
+  showtime: Showtime;
+  seats: string[];
+  totalPrice: number;
+  bookingDate: string;
 }

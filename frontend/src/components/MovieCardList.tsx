@@ -1,4 +1,4 @@
-import type { TMDBMovie } from "../types/TMDBMovie";
+import type { TMDBMovie } from "@project/shared";
 import type { GenreFilterValue } from "../types/TMDBMovieGenre";
 import MovieCard from "./MovieCard";
 

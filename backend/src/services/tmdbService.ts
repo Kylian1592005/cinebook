@@ -1,8 +1,5 @@
 import instance from "../config/tmb.js";
-import type {
-  TMDBMovieDetails,
-  TMDBMovieResponse,
-} from "../types/TMDBMovie.js";
+import type { TMDBMovieDetails, TMDBMovieResponse } from "@project/shared";
 
 export async function getAllMovies(
   page: number = 1,

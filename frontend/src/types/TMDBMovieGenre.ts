@@ -1,7 +1,6 @@
-export interface TMDBMovieGenre {
-  id: number;
-  name: string;
-}
+import type { TMDBMovieGenre } from "@project/shared";
+
+export type { TMDBMovieGenre } from "@project/shared";
 
 export const TMDB_GENRES = [
   { id: 28, name: "Action" },

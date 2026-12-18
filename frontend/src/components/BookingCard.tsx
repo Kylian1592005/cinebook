@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import type { Booking } from "../types/Booking";
+import type { Booking } from "@project/shared";
 import MoviePoster from "./MoviePoster";
 
 type BookingCardProps = {

@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import type { TMDBMovie } from "../types/TMDBMovie";
+import type { TMDBMovie } from "@project/shared";
 import MoviePoster from "./MoviePoster";
 
 type MovieCardProps = {

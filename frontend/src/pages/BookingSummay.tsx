@@ -1,9 +1,8 @@
 import { Link, useLocation, useNavigate } from "react-router";
 import { addBooking, updateBookedSeats } from "../service/bookingService";
-import type { Booking } from "../types/Booking";
+import type { Booking, Showtime } from "@project/shared";
 import { useState } from "react";
-import type { TMDBMovieDetails } from "../types/TMDBMovieDetails";
-import type { Showtime } from "../types/ShowTime";
+import type { TMDBMovieDetails } from "@project/shared";
 import MoviePoster from "../components/MoviePoster";
 
 type BookingSummaryState = {

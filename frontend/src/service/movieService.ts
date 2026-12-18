@@ -1,5 +1,4 @@
-import type { TMDBMovieResponse } from "../types/TMDBMovie"; // keep your existing response type import
-import type { TMDBMovieDetails } from "../types/TMDBMovieDetails";
+import type { TMDBMovieDetails, TMDBMovieResponse } from "@project/shared";
 import instance from "./api";
 
 export async function getAllMovies(

@@ -1,6 +1,5 @@
 import { showtimes } from "../data/showtimes";
-import type { Booking } from "../types/Booking";
-import type { Showtime } from "../types/ShowTime";
+import type { Booking, Showtime } from "@project/shared";
 
 const STORAGE_KEY = "cinebook-bookings";
 const SHOWTIMES_STORAGE_KEY = "cinebook-showtimes";
