@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import MoviesHeader from "../components/MoviesHeader";
 import MovieCardList from "../components/MovieCardList";
 import Pagination from "../components/Pagination";
@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getAllMovies, searchMovies } from "../service/movieService";
 import { GENRE_ID_MAP, type GenreFilterValue } from "../types/TMDBMovieGenre";
 import MovieGridSkeleton from "../components/MovieGridSkeleton";
+import { initializeShowtimes } from "../service/showtimeService";
 
 export default function Movies() {
   const [searchMovie, setSearchMovie] = useState("");
@@ -23,6 +24,18 @@ export default function Movies() {
         ? searchMovies(query, currentPage)
         : getAllMovies(currentPage, selectedGenreId),
   });
+
+   useEffect(() => {
+    if(!movies) {
+      return;
+    }
+    if(movies.results.length === 0) {
+      return;
+    }
+    const movieIds = movies.results.map((movie) => movie.id);
+    initializeShowtimes(movieIds);
+
+  }, [movies])
 
   const query = searchMovie.trim().toLowerCase();
   const selectedGenreId = GENRE_ID_MAP.get(selectedGenre.toLowerCase());
