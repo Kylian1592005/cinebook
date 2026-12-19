@@ -16,7 +16,7 @@ export default function MovieCardList({
   return (
     <div className="flex w-full flex-col gap-6">
       {currentItems.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
           {currentItems.map((movie) => (
             <MovieCard key={movie.id} movie={movie} />
           ))}
