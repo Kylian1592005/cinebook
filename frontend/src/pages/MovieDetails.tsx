@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { getMovieDetails } from "../service/movieService";
-import { getShowtimes } from "../service/bookingService";
+import { getShowtimes } from "../service/showtimeService";
 
 export default function MovieDetails() {
   const { movieId } = useParams();

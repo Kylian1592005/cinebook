@@ -67,28 +67,6 @@ export function updateBookedSeats(
   return updatedSeats;
 }
 
-export function initializeShowtimes(movieIds: number[]): Showtime[] {
-  const currentShowtimes = getAllShowtimes();
-  const existingMovieIds = new Set(currentShowtimes.map((s) => s.movieId));
-
-  const missingMovieIds = movieIds.filter(
-    (movieId) => !existingMovieIds.has(movieId),
-  );
-
-  if (missingMovieIds.length > 0) {
-    const newShowtimes = generateShowtimes(missingMovieIds);
-    const updatedShowtimes = [...currentShowtimes, ...newShowtimes];
-
-    localStorage.setItem(
-      SHOWTIMES_STORAGE_KEY,
-      JSON.stringify(updatedShowtimes),
-    );
-    return updatedShowtimes;
-  }
-
-  return currentShowtimes;
-}
-
 export function generateShowtimes(movieIds: number[]): Showtime[] {
   const showtimeTemplates = [
     {
@@ -122,4 +100,26 @@ export function generateShowtimes(movieIds: number[]): Showtime[] {
       bookedSeats: [],
     })),
   );
+}
+
+export function initializeShowtimes(movieIds: number[]): Showtime[] {
+  const currentShowtimes = getAllShowtimes();
+  const existingMovieIds = new Set(currentShowtimes.map((s) => s.movieId));
+
+  const missingMovieIds = movieIds.filter(
+    (movieId) => !existingMovieIds.has(movieId),
+  );
+
+  if (missingMovieIds.length > 0) {
+    const newShowtimes = generateShowtimes(missingMovieIds);
+    const updatedShowtimes = [...currentShowtimes, ...newShowtimes];
+
+    localStorage.setItem(
+      SHOWTIMES_STORAGE_KEY,
+      JSON.stringify(updatedShowtimes),
+    );
+    return updatedShowtimes;
+  }
+
+  return currentShowtimes;
 }

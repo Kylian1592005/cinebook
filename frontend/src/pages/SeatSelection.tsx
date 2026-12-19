@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { getMovieDetails } from "../service/movieService";
-import { getShowtimes } from "../service/bookingService";
+import { getShowtimes } from "../service/showtimeService";
 
 const ROWS = ["A", "B", "C", "D", "E"];
 const COLS = [1, 2, 3, 4, 5, 6];
