@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { TMDBMovieDetails } from "@project/shared";
 import MoviePoster from "../components/MoviePoster";
 import { updateBookedSeats } from "../service/showtimeService";
+import toast from "react-hot-toast";
 
 type BookingSummaryState = {
   movie?: TMDBMovieDetails;
@@ -68,13 +69,16 @@ export default function BookingSummary() {
       setIsSubmitting(true);
       updateBookedSeats(Number(movie.id), showtime.id, selectedSeats);
       addBooking(newBooking);
+      toast.success("Booking confirmed successfully!");
       navigate(`/booking-confirmation/${newBooking.id}`);
     } catch (error: unknown) {
-      setErrorMessage(
+      const message =
         error instanceof Error
           ? error.message
-          : "Something went wrong. Please try again.",
-      );
+          : "Something went wrong. Please try again.";
+
+      setErrorMessage(message);
+      toast.error(message);
     } finally {
       setIsSubmitting(false);
     }
