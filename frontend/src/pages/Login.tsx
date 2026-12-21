@@ -2,9 +2,10 @@ import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useNavigate } from "react-router";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Film, Ticket } from "lucide-react";
 import { loginSchema, type LoginFormValues } from "../schemas/loginSchema";
 import logo from "../assets/logo.png";
+import background from "../assets/background.png";
 import toast from "react-hot-toast";
 
 export default function Login() {
@@ -30,8 +31,33 @@ export default function Login() {
   };
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-base-200 px-3 py-6 sm:px-4 sm:py-8">
-      <div className="card w-full max-w-md bg-base-100 shadow-xl">
+    <div
+      className="relative flex min-h-dvh items-center justify-center bg-cover bg-center px-4 py-8 sm:px-6 lg:py-12"
+      style={{
+        backgroundImage: `linear-gradient(115deg, rgba(6, 5, 8, 0.9), rgba(11, 7, 10, 0.68) 55%, rgba(12, 5, 8, 0.58)), url(${background})`,
+      }}
+    >
+      <div className="grid w-full max-w-6xl items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-16">
+        <div className="hidden text-white lg:block">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold tracking-[0.16em] text-white/90 backdrop-blur-sm">
+            <Film className="h-4 w-4 text-primary" />
+            YOUR MOVIE NIGHT STARTS HERE
+          </div>
+          <h1 className="mt-8 max-w-xl text-5xl font-bold leading-tight tracking-tight xl:text-6xl">
+            Great to have you{" "}
+            <span className="text-primary">back.</span>
+          </h1>
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/70">
+            The lights are dimming and your next favorite film is waiting.
+            Sign in to pick up right where you left off.
+          </p>
+          <div className="mt-10 flex items-center gap-3 border-t border-white/20 pt-6 text-sm text-white/80">
+            <Ticket className="h-5 w-5 text-primary" />
+            <span>Your next great night out is just a few clicks away.</span>
+          </div>
+        </div>
+
+      <div className="card mx-auto w-full max-w-md border border-white/10 bg-base-100/95 shadow-2xl shadow-black/40 backdrop-blur-xl">
         <div className="card-body p-5 sm:p-8">
           <div className="mb-3 flex flex-col items-center text-center sm:mb-4">
             <Link
@@ -162,6 +188,7 @@ export default function Login() {
             </Link>
           </p>
         </div>
+      </div>
       </div>
     </div>
   );
