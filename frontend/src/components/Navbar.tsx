@@ -118,6 +118,30 @@ export default function Navbar() {
                   My Bookings
                 </NavLink>
               </li>
+
+              {/* Mobile Auth Buttons */}
+              <li className="mt-2 border-t border-base-300 pt-2">
+                <NavLink
+                  to="/login"
+                  className={({ isActive }) =>
+                    `btn btn-sm w-full rounded-full ${
+                      isActive ? "btn-primary" : "btn-outline btn-primary"
+                    }`
+                  }
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Sign In
+                </NavLink>
+              </li>
+              <li className="mt-1.5">
+                <NavLink
+                  to="/register"
+                  className="btn btn-primary btn-sm w-full rounded-full"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Register
+                </NavLink>
+              </li>
             </ul>
           )}
         </div>
@@ -136,16 +160,29 @@ export default function Navbar() {
           )}
         </button>
 
+        {/* Desktop / Tablet Auth Buttons */}
         <NavLink
           to="/login"
           className={({ isActive }) =>
-            `btn btn-sm rounded-full px-5 ${
+            `btn btn-sm hidden rounded-full px-5 sm:inline-flex ${
               isActive ? "btn-primary" : "btn-outline btn-primary"
             }`
           }
           onClick={() => setMobileMenuOpen(false)}
         >
           Sign In
+        </NavLink>
+
+        <NavLink
+          to="/register"
+          className={({ isActive }) =>
+            `btn btn-sm hidden rounded-full px-5 sm:inline-flex ${
+              isActive ? "btn-primary" : "btn-primary"
+            }`
+          }
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          Register
         </NavLink>
       </div>
     </div>

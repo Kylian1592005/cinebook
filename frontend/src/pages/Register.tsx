@@ -28,28 +28,33 @@ export default function Register() {
       confirmPassword: "",
     },
   });
- const onSubmit: SubmitHandler<RegisterFormValues> = (data) => {
-  console.log(data);
-  toast.success("Account created successfully! Please log in.");
-  navigate("/login");
-};
 
+  const onSubmit: SubmitHandler<RegisterFormValues> = (data) => {
+    console.log(data);
+    toast.success("Account created successfully! Please log in.");
+    navigate("/login");
+  };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-base-200 px-4 py-8">
+    <div className="flex min-h-dvh items-center justify-center bg-base-200 px-3 py-6 sm:px-4 sm:py-8">
       <div className="card w-full max-w-md bg-base-100 shadow-xl">
-        <div className="card-body">
-          <div className="flex flex-col items-center text-center mb-4">
-            <div className="mb-3 inline-flex items-center gap-2 text-xl font-bold tracking-tight text-primary">
+        <div className="card-body p-5 sm:p-8">
+          <div className="mb-3 flex flex-col items-center text-center sm:mb-4">
+            <Link
+              to="/"
+              className="mb-2 inline-flex items-center gap-2 text-xl font-bold tracking-tight text-primary sm:mb-3"
+            >
               <img
                 src={logo}
                 alt="CineBook logo"
                 className="h-7 w-7 shrink-0 object-contain"
               />
               <span>CineBook</span>
-            </div>
-            <h2 className="card-title text-2xl font-bold">Create an Account</h2>
-            <p className="text-sm text-base-content/70 mt-1">
+            </Link>
+            <h2 className="card-title text-xl font-bold sm:text-2xl">
+              Create an Account
+            </h2>
+            <p className="mt-1 text-xs text-base-content/70 sm:text-sm">
               Create your account and start booking your favorite movies.
             </p>
           </div>
@@ -57,26 +62,27 @@ export default function Register() {
           <form
             onSubmit={handleSubmit(onSubmit)}
             noValidate
-            className="space-y-4"
+            className="space-y-3.5 sm:space-y-4"
           >
             {/* Name */}
             <div className="form-control w-full">
-              <label className="label" htmlFor="name">
+              <label className="label py-1 sm:py-2" htmlFor="name">
                 <span className="label-text font-medium">Name</span>
               </label>
               <input
                 id="name"
                 type="text"
+                autoCapitalize="words"
                 placeholder="Enter your full name"
                 autoComplete="name"
                 aria-invalid={errors.name ? "true" : "false"}
-                className={`input input-bordered w-full ${
+                className={`input input-bordered w-full text-base sm:text-sm ${
                   errors.name ? "input-error" : ""
                 }`}
                 {...register("name")}
               />
               {errors.name && (
-                <label className="label">
+                <label className="label py-1">
                   <span role="alert" className="label-text-alt text-error">
                     {errors.name.message}
                   </span>
@@ -86,22 +92,25 @@ export default function Register() {
 
             {/* Email */}
             <div className="form-control w-full">
-              <label className="label" htmlFor="email">
+              <label className="label py-1 sm:py-2" htmlFor="email">
                 <span className="label-text font-medium">Email</span>
               </label>
               <input
                 id="email"
                 type="email"
+                inputMode="email"
+                autoCapitalize="none"
+                autoCorrect="off"
                 placeholder="you@example.com"
                 autoComplete="email"
                 aria-invalid={errors.email ? "true" : "false"}
-                className={`input input-bordered w-full ${
+                className={`input input-bordered w-full text-base sm:text-sm ${
                   errors.email ? "input-error" : ""
                 }`}
                 {...register("email")}
               />
               {errors.email && (
-                <label className="label">
+                <label className="label py-1">
                   <span role="alert" className="label-text-alt text-error">
                     {errors.email.message}
                   </span>
@@ -111,7 +120,7 @@ export default function Register() {
 
             {/* Password */}
             <div className="form-control w-full">
-              <label className="label" htmlFor="password">
+              <label className="label py-1 sm:py-2" htmlFor="password">
                 <span className="label-text font-medium">Password</span>
               </label>
               <div className="relative">
@@ -121,7 +130,7 @@ export default function Register() {
                   placeholder="At least 8 characters"
                   autoComplete="new-password"
                   aria-invalid={errors.password ? "true" : "false"}
-                  className={`input input-bordered w-full pr-10 ${
+                  className={`input input-bordered w-full pr-11 text-base sm:text-sm ${
                     errors.password ? "input-error" : ""
                   }`}
                   {...register("password")}
@@ -130,7 +139,7 @@ export default function Register() {
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="btn btn-ghost btn-xs btn-square absolute right-2.5 top-1/2 -translate-y-1/2 text-base-content/60 hover:text-base-content"
+                  className="btn btn-ghost btn-sm btn-square absolute right-1.5 top-1/2 -translate-y-1/2 text-base-content/60 hover:text-base-content"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -140,7 +149,7 @@ export default function Register() {
                 </button>
               </div>
               {errors.password && (
-                <label className="label">
+                <label className="label py-1">
                   <span role="alert" className="label-text-alt text-error">
                     {errors.password.message}
                   </span>
@@ -150,7 +159,7 @@ export default function Register() {
 
             {/* Confirm Password */}
             <div className="form-control w-full">
-              <label className="label" htmlFor="confirmPassword">
+              <label className="label py-1 sm:py-2" htmlFor="confirmPassword">
                 <span className="label-text font-medium">Confirm Password</span>
               </label>
               <div className="relative">
@@ -160,7 +169,7 @@ export default function Register() {
                   placeholder="Re-enter your password"
                   autoComplete="new-password"
                   aria-invalid={errors.confirmPassword ? "true" : "false"}
-                  className={`input input-bordered w-full pr-10 ${
+                  className={`input input-bordered w-full pr-11 text-base sm:text-sm ${
                     errors.confirmPassword ? "input-error" : ""
                   }`}
                   {...register("confirmPassword")}
@@ -173,7 +182,7 @@ export default function Register() {
                       ? "Hide confirm password"
                       : "Show confirm password"
                   }
-                  className="btn btn-ghost btn-xs btn-square absolute right-2.5 top-1/2 -translate-y-1/2 text-base-content/60 hover:text-base-content"
+                  className="btn btn-ghost btn-sm btn-square absolute right-1.5 top-1/2 -translate-y-1/2 text-base-content/60 hover:text-base-content"
                 >
                   {showConfirmPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -183,7 +192,7 @@ export default function Register() {
                 </button>
               </div>
               {errors.confirmPassword && (
-                <label className="label">
+                <label className="label py-1">
                   <span role="alert" className="label-text-alt text-error">
                     {errors.confirmPassword.message}
                   </span>
@@ -192,7 +201,7 @@ export default function Register() {
             </div>
 
             {/* Submit Button */}
-            <div className="form-control mt-6">
+            <div className="form-control mt-5 sm:mt-6">
               <button
                 type="submit"
                 disabled={isSubmitting}
@@ -210,7 +219,7 @@ export default function Register() {
             </div>
           </form>
 
-          <p className="text-center text-sm mt-4">
+          <p className="mt-4 text-center text-sm">
             Already have an account?{" "}
             <Link to="/login" className="link link-primary font-medium">
               Sign In
