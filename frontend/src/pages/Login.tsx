@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router";
 import { Eye, EyeOff } from "lucide-react";
 import { loginSchema, type LoginFormValues } from "../schemas/loginSchema";
 import logo from "../assets/logo.png";
+import toast from "react-hot-toast";
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
@@ -21,9 +22,9 @@ export default function Login() {
       password: "",
     },
   });
-
   const onSubmit: SubmitHandler<LoginFormValues> = (data) => {
     console.log(data);
+    toast.success("Welcome back! Logged in successfully.");
     navigate("/");
   };
 

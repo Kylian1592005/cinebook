@@ -8,6 +8,7 @@ import {
   type RegisterFormValues,
 } from "../schemas/registerSchema";
 import logo from "../assets/logo.png";
+import toast from "react-hot-toast";
 
 export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
@@ -27,10 +28,12 @@ export default function Register() {
       confirmPassword: "",
     },
   });
-  const onSubmit: SubmitHandler<RegisterFormValues> = (data) => {
-    console.log(data);
-    navigate("/login");
-  };
+ const onSubmit: SubmitHandler<RegisterFormValues> = (data) => {
+  console.log(data);
+  toast.success("Account created successfully! Please log in.");
+  navigate("/login");
+};
+
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-base-200 px-4 py-8">
