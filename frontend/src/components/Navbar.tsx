@@ -137,7 +137,7 @@ export default function Navbar() {
         </button>
 
         <NavLink
-          to="/sign-in"
+          to="/login"
           className={({ isActive }) =>
             `btn btn-sm rounded-full px-5 ${
               isActive ? "btn-primary" : "btn-outline btn-primary"

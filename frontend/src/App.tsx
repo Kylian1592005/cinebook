@@ -25,8 +25,8 @@ const router = createBrowserRouter([
         Component: BookingConfirmation,
       },
       { path: "my-bookings", Component: MyBookings },
-      { path: "sign-up", Component: Register },
-      { path: "sign-in", Component: Login },
+      { path: "register", Component: Register },
+      { path: "login", Component: Login },
     ],
   },
 ]);

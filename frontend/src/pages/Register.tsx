@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Eye, EyeOff } from "lucide-react";
 import {
   registerSchema,
@@ -12,6 +12,7 @@ import logo from "../assets/logo.png";
 export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const navigate = useNavigate();
 
   const {
     register,
@@ -26,21 +27,24 @@ export default function Register() {
       confirmPassword: "",
     },
   });
-
-  const onSubmit: SubmitHandler<RegisterFormValues> = (data) =>
+  const onSubmit: SubmitHandler<RegisterFormValues> = (data) => {
     console.log(data);
+    navigate("/login");
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-base-200 px-4 py-8">
       <div className="card w-full max-w-md bg-base-100 shadow-xl">
         <div className="card-body">
           <div className="flex flex-col items-center text-center mb-4">
+            <div className="mb-3 inline-flex items-center gap-2 text-xl font-bold tracking-tight text-primary">
               <img
                 src={logo}
                 alt="CineBook logo"
                 className="h-7 w-7 shrink-0 object-contain"
               />
               <span>CineBook</span>
+            </div>
             <h2 className="card-title text-2xl font-bold">Create an Account</h2>
             <p className="text-sm text-base-content/70 mt-1">
               Create your account and start booking your favorite movies.
@@ -203,10 +207,9 @@ export default function Register() {
             </div>
           </form>
 
-          {/* Already have an account */}
           <p className="text-center text-sm mt-4">
             Already have an account?{" "}
-            <Link to="/sign-in" className="link link-primary font-medium">
+            <Link to="/login" className="link link-primary font-medium">
               Sign In
             </Link>
           </p>
