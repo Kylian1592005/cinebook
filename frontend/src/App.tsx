@@ -3,11 +3,12 @@ import MainLayout from "./layouts/MainLayout";
 import Home from "./pages/Home";
 import Movies from "./pages/Movies";
 import MyBookings from "./pages/MyBookings";
-import SignIn from "./pages/SignIn";
 import MovieDetails from "./pages/MovieDetails";
 import SeatSelection from "./pages/SeatSelection";
 import BookingSummay from "./pages/BookingSummay";
 import BookingConfirmation from "./pages/BookingConfirmation";
+import Signup from "./pages/Signup";
+import Signin from "./pages/SignIn";
 
 const router = createBrowserRouter([
   {
@@ -24,7 +25,8 @@ const router = createBrowserRouter([
         Component: BookingConfirmation,
       },
       { path: "my-bookings", Component: MyBookings },
-      { path: "sign-in", Component: SignIn },
+      { path: "sign-in", Component: Signin },
+      { path: "sign-up", Component: Signup },
     ],
   },
 ]);
