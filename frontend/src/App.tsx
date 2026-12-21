@@ -7,8 +7,8 @@ import MovieDetails from "./pages/MovieDetails";
 import SeatSelection from "./pages/SeatSelection";
 import BookingSummay from "./pages/BookingSummay";
 import BookingConfirmation from "./pages/BookingConfirmation";
-import Signup from "./pages/Signup";
-import Signin from "./pages/SignIn";
+import Register from "./pages/Register";
+import Login from "./pages/Login";
 
 const router = createBrowserRouter([
   {
@@ -25,8 +25,8 @@ const router = createBrowserRouter([
         Component: BookingConfirmation,
       },
       { path: "my-bookings", Component: MyBookings },
-      { path: "sign-in", Component: Signin },
-      { path: "sign-up", Component: Signup },
+      { path: "sign-up", Component: Register },
+      { path: "sign-in", Component: Login },
     ],
   },
 ]);
