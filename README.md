@@ -6,6 +6,10 @@ CineBook is a full-stack movie ticket booking app. Browse popular and upcoming m
 
 Movie data is served by the backend from TMDB. Showtimes are currently sample data, and bookings and booked seats are saved in browser `localStorage`, so they are not synchronized across devices.
 
+## Navigation
+
+The responsive navbar links to Home, Movies, and My Bookings. On smaller screens, these links are available from the menu button. The account icon opens shortcuts to My Bookings, Sign In, and Create Account. Use the theme button to switch between light and dark themes; the selected theme is saved in browser `localStorage`.
+
 ## Tech Stack
 
 - **Frontend:** React 19, TypeScript, Vite, React Router, TanStack Query, Tailwind CSS, daisyUI
