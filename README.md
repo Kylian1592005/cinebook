@@ -6,13 +6,28 @@ CineBook is a full-stack movie ticket booking app. Browse popular and upcoming m
 
 Movie data is served by the backend from TMDB. Showtimes are currently sample data, and bookings and booked seats are saved in browser `localStorage`, so they are not synchronized across devices.
 
+## Features
+
+- Browse popular and upcoming movies.
+- Search movies and filter by genre.
+- View detailed movie information.
+- Browse available showtimes and movie formats.
+- Select seats using an interactive seat layout.
+- Confirm bookings and view booking confirmations.
+- View saved bookings in My Bookings.
+- Prevent selecting already-booked seats.
+- Responsive design for desktop and mobile.
+- Light and dark theme with persistent preferences.
+- Registration and login forms with Zod validation.
+- Toast notifications for user feedback.
+
 ## Navigation
 
 The responsive navbar links to Home, Movies, and My Bookings. On smaller screens, these links are available from the menu button. The account icon opens shortcuts to My Bookings, Sign In, and Create Account. Use the theme button to switch between light and dark themes; the selected theme is saved in browser `localStorage`.
 
 ## Tech Stack
 
-- **Frontend:** React 19, TypeScript, Vite, React Router, TanStack Query, Tailwind CSS, daisyUI
+- **Frontend:** React 19, TypeScript, Vite, React Router, TanStack Query, Axios, Tailwind CSS v4, daisyUI, Lucide React, React Hook Form, Zod, and React Hot Toast.
 - **Backend:** Node.js, Express, TypeScript
 - **Shared types:** TypeScript declarations in the `@project/shared` workspace
 - **Movie data:** The Movie Database (TMDB) API
@@ -56,13 +71,13 @@ npm run dev:backend
 
 The backend listens at `http://localhost:5000`. Movie endpoints are prefixed with `/api/movies`:
 
-| Method | Path | Description |
-| --- | --- | --- |
-| `GET` | `/api/movies` | Discover movies; supports `page` and `with_genres` |
-| `GET` | `/api/movies/popular` | Get popular movies |
-| `GET` | `/api/movies/upcoming` | Get upcoming movies |
-| `GET` | `/api/movies/search?query=<term>` | Search movies; supports `page` and `with_genres` |
-| `GET` | `/api/movies/:movieId` | Get movie details |
+| Method | Path                              | Description                                        |
+| ------ | --------------------------------- | -------------------------------------------------- |
+| `GET`  | `/api/movies`                     | Discover movies; supports `page` and `with_genres` |
+| `GET`  | `/api/movies/popular`             | Get popular movies                                 |
+| `GET`  | `/api/movies/upcoming`            | Get upcoming movies                                |
+| `GET`  | `/api/movies/search?query=<term>` | Search movies; supports `page` and `with_genres`   |
+| `GET`  | `/api/movies/:movieId`            | Get movie details                                  |
 
 ## Frontend Setup
 
@@ -76,13 +91,13 @@ Vite prints the local URL when the development server is ready.
 
 ## Workspace Commands
 
-| Command | Description |
-| --- | --- |
+| Command                | Description                           |
+| ---------------------- | ------------------------------------- |
 | `npm run dev:frontend` | Start the frontend development server |
-| `npm run dev:backend` | Start the backend in watch mode |
-| `npm run build` | Build the backend and frontend |
-| `npm run typecheck` | Type-check both workspaces |
-| `npm run lint` | Run frontend ESLint |
+| `npm run dev:backend`  | Start the backend in watch mode       |
+| `npm run build`        | Build the backend and frontend        |
+| `npm run typecheck`    | Type-check both workspaces            |
+| `npm run lint`         | Run frontend ESLint                   |
 
 ## Project Structure
 
